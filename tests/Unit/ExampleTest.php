@@ -2,15 +2,13 @@
 
 namespace Tests\Unit;
 
+use App\Monedas\Formateador;
 use PHPUnit\Framework\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_that_true_is_true(): void
+    public function test_recorta_los_ceros_de_una_tasa(): void
     {
-        $this->assertTrue(true);
+        $this->assertSame('0.287872', Formateador::tasa('0.2878720000'));
     }
 }

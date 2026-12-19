@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Actualiza los tipos de cambio una vez al día. En el servidor necesitas el cron:
+// * * * * * cd /ruta-del-proyecto && php artisan schedule:run >> /dev/null 2>&1
+Schedule::command('monedas:actualizar')
+    ->dailyAt(config('monedas.hora_actualizacion'))
+    ->timezone(config('monedas.zona_horaria'))
+    ->withoutOverlapping();
